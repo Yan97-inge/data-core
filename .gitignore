@@ -1,4 +1,4 @@
-# Python
+﻿# Python
 __pycache__/
 *.py[cod]
 .venv/
@@ -26,3 +26,7 @@ reports/
 
 # Generated datasets / collection outputs
 dataset/output/
+# Data Lake outputs and local ingestion logs
+bloc4/data_lake/
+bloc4/logs/
+*.bak*

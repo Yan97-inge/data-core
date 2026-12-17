@@ -1,0 +1,415 @@
+﻿{
+  "catalogue": "Omega Logistics - Data Lake",
+  "version": "1.0",
+  "date_creation": "2026-12-17",
+  "description": "Catalogue local des sources IoT intégrées dans le Data Lake.",
+  "stockage": {
+    "type": "stockage fichiers local",
+    "emplacement": "bloc4/data_lake",
+    "environnement": "prototype pédagogique",
+    "limite": "Ce stockage ne constitue pas un déploiement de stockage objet cloud ou S3."
+  },
+  "zones": {
+    "raw": "Copie source conservée sans transformation.",
+    "staging": "Données contrôlées et normalisées.",
+    "curated": "Données préparées pour les usages analytiques, après application des règles de gouvernance."
+  },
+  "sources": [
+    {
+      "id": "IOT_CAMERA",
+      "nom": "Comptage des passages caméra",
+      "fichier_source": "camera_comptage.csv",
+      "format": "CSV",
+      "zone_raw": "raw/camera",
+      "zone_staging": "staging",
+      "description": "Comptage des passages dans les zones des entrepôts, avec distinction entrée et sortie.",
+      "colonnes": [
+        {
+          "nom": "timestamp",
+          "type": "datetime",
+          "description": "Date et heure de la mesure"
+        },
+        {
+          "nom": "entrepot",
+          "type": "string",
+          "description": "Identifiant de l'entrepôt"
+        },
+        {
+          "nom": "zone",
+          "type": "string",
+          "description": "Zone de comptage"
+        },
+        {
+          "nom": "nb_passages",
+          "type": "integer",
+          "description": "Nombre de passages comptabilisés"
+        },
+        {
+          "nom": "sens",
+          "type": "string",
+          "description": "Sens du passage : entree ou sortie"
+        }
+      ],
+      "frequence_source": "Mesures périodiques, intervalle observé de 15 minutes",
+      "classification": "interne",
+      "donnees_personnelles": false,
+      "proprietaire_metier": "Responsable exploitation entrepôt",
+      "responsable_technique": "Équipe Data",
+      "acces": [
+        "BI",
+        "Data Engineer",
+        "Exploitation"
+      ],
+      "conservation": "Durée à définir selon les besoins opérationnels et analytiques.",
+      "qualite": {
+        "cle_fonctionnelle": [
+          "timestamp",
+          "entrepot",
+          "zone",
+          "sens"
+        ],
+        "controles": [
+          "timestamp valide",
+          "passages entier positif ou nul",
+          "sens entree ou sortie"
+        ]
+      }
+    },
+    {
+      "id": "IOT_TEMPERATURE",
+      "nom": "Capteurs de température",
+      "fichier_source": "capteurs_temperature.csv",
+      "format": "CSV",
+      "zone_raw": "raw/temperature",
+      "zone_staging": "staging",
+      "description": "Mesures de température des zones des entrepôts et indicateur d'alerte fourni par la source.",
+      "colonnes": [
+        {
+          "nom": "timestamp",
+          "type": "datetime",
+          "description": "Date et heure de la mesure"
+        },
+        {
+          "nom": "entrepot",
+          "type": "string",
+          "description": "Identifiant de l'entrepôt"
+        },
+        {
+          "nom": "zone",
+          "type": "string",
+          "description": "Zone mesurée"
+        },
+        {
+          "nom": "temperature_c",
+          "type": "decimal",
+          "description": "Température mesurée en degrés Celsius"
+        },
+        {
+          "nom": "alerte",
+          "type": "boolean",
+          "description": "Indicateur d'alerte fourni par la source"
+        }
+      ],
+      "frequence_source": "Mesures périodiques, intervalle observé de 15 minutes",
+      "classification": "interne",
+      "donnees_personnelles": false,
+      "proprietaire_metier": "Responsable qualité et chaîne du froid",
+      "responsable_technique": "Équipe Data",
+      "acces": [
+        "BI",
+        "Data Engineer",
+        "Qualité",
+        "Exploitation"
+      ],
+      "conservation": "Durée à définir selon les exigences qualité et les besoins de traçabilité.",
+      "regle_metier": "Conserver l'indicateur alerte de la source. Ne pas recalculer les alertes sans seuil métier validé.",
+      "qualite": {
+        "cle_fonctionnelle": [
+          "timestamp",
+          "entrepot",
+          "zone"
+        ],
+        "controles": [
+          "timestamp valide",
+          "température numérique finie",
+          "alerte égale à 0 ou 1"
+        ]
+      }
+    },
+    {
+      "id": "IOT_GEOLOCALISATION",
+      "nom": "Géolocalisation de la flotte",
+      "fichier_source": "geoloc_flotte.csv",
+      "format": "CSV",
+      "zone_raw": "raw/geolocalisation",
+      "zone_staging": "staging",
+      "description": "Positions et vitesses périodiques des véhicules de la flotte.",
+      "colonnes": [
+        {
+          "nom": "timestamp",
+          "type": "datetime",
+          "description": "Date et heure de la position"
+        },
+        {
+          "nom": "vehicule_id",
+          "type": "string",
+          "description": "Identifiant du véhicule, à pseudonymiser pour les usages qui le permettent"
+        },
+        {
+          "nom": "lat",
+          "type": "decimal",
+          "description": "Latitude GPS"
+        },
+        {
+          "nom": "lon",
+          "type": "decimal",
+          "description": "Longitude GPS"
+        },
+        {
+          "nom": "vitesse_kmh",
+          "type": "decimal",
+          "description": "Vitesse du véhicule en kilomètres par heure"
+        }
+      ],
+      "frequence_source": "Mesures périodiques, intervalle observé de 30 minutes",
+      "classification": "confidentiel - données de localisation sensibles",
+      "donnees_personnelles": "Potentiellement oui si les données permettent d'identifier ou de suivre un conducteur.",
+      "proprietaire_metier": "Responsable transport et flotte",
+      "responsable_technique": "Équipe Data",
+      "acces": [
+        "Transport habilité",
+        "Data Engineer habilité"
+      ],
+      "acces_restreint": true,
+      "mesures_rgpd": [
+        "Définir la finalité et la base légale du traitement.",
+        "Informer les personnes concernées lorsque nécessaire.",
+        "Limiter les accès aux personnes habilitées.",
+        "Pseudonymiser les identifiants avant les usages analytiques lorsque possible.",
+        "Limiter la précision et la durée de conservation selon la finalité.",
+        "Évaluer la nécessité d'une analyse d'impact relative à la protection des données."
+      ],
+      "conservation": "Durée à définir et à justifier selon la finalité du suivi.",
+      "qualite": {
+        "cle_fonctionnelle": [
+          "timestamp",
+          "vehicule_id"
+        ],
+        "controles": [
+          "timestamp valide",
+          "latitude entre -90 et 90",
+          "longitude entre -180 et 180",
+          "vitesse positive ou nulle"
+        ]
+      }
+    },
+    {
+      "id": "IOT_RFID",
+      "nom": "Scans RFID des palettes",
+      "fichier_source": "rfid_scans.json",
+      "format": "JSON",
+      "zone_raw": "raw/rfid",
+      "zone_staging": "staging",
+      "description": "Événements de lecture RFID permettant de suivre les palettes, les entrepôts, les zones et les produits.",
+      "colonnes": [
+        {
+          "nom": "scan_id",
+          "type": "string",
+          "description": "Identifiant du scan"
+        },
+        {
+          "nom": "timestamp",
+          "type": "datetime",
+          "description": "Date et heure du scan"
+        },
+        {
+          "nom": "palette_id",
+          "type": "string",
+          "description": "Identifiant de la palette"
+        },
+        {
+          "nom": "entrepot",
+          "type": "string",
+          "description": "Identifiant de l'entrepôt"
+        },
+        {
+          "nom": "zone",
+          "type": "string",
+          "description": "Zone de lecture"
+        },
+        {
+          "nom": "produit_sku",
+          "type": "string",
+          "description": "Référence du produit"
+        }
+      ],
+      "frequence_source": "Événementielle, au fil des scans",
+      "classification": "interne",
+      "donnees_personnelles": false,
+      "proprietaire_metier": "Responsable logistique et entrepôt",
+      "responsable_technique": "Équipe Data",
+      "acces": [
+        "BI",
+        "Data Engineer",
+        "Exploitation"
+      ],
+      "conservation": "Durée à définir selon les besoins de traçabilité logistique.",
+      "qualite": {
+        "cle_fonctionnelle": [
+          "scan_id"
+        ],
+        "controles": [
+          "scan_id unique",
+          "timestamp valide",
+          "champs obligatoires renseignés"
+        ]
+      }
+    },
+    {
+      "id": "IOT_STREAM_CAPTEURS",
+      "nom": "Flux temps r?el des capteurs IoT",
+      "origine": "API Omega - /api/stream/capteurs",
+      "fichier_source": "capteurs.jsonl",
+      "format": "JSONL",
+      "zone_raw": "raw/streaming",
+      "zone_staging": "staging/streaming",
+      "zone_curated": "curated/streaming",
+      "description": "?v?nements de temp?rature et de localisation g?n?r?s par l'API Omega et re?us sous forme de flux SSE.",
+      "colonnes_source": [
+        {
+          "nom": "timestamp",
+          "type": "datetime",
+          "description": "Date et heure UTC de l'?v?nement"
+        },
+        {
+          "nom": "entrepot",
+          "type": "string",
+          "description": "Identifiant de l'entrep?t"
+        },
+        {
+          "nom": "zone",
+          "type": "string",
+          "description": "Zone concern?e"
+        },
+        {
+          "nom": "temperature_c",
+          "type": "decimal",
+          "description": "Temp?rature mesur?e en degr?s Celsius"
+        },
+        {
+          "nom": "vehicule_id",
+          "type": "string",
+          "description": "Identifiant du v?hicule pr?sent dans les donn?es sources Raw et Staging"
+        },
+        {
+          "nom": "lat",
+          "type": "decimal",
+          "description": "Latitude GPS"
+        },
+        {
+          "nom": "lon",
+          "type": "decimal",
+          "description": "Longitude GPS"
+        }
+      ],
+      "colonnes_curated": [
+        {
+          "nom": "timestamp",
+          "type": "datetime",
+          "description": "Date et heure UTC de l'?v?nement"
+        },
+        {
+          "nom": "entrepot",
+          "type": "string",
+          "description": "Identifiant de l'entrep?t"
+        },
+        {
+          "nom": "zone",
+          "type": "string",
+          "description": "Zone concern?e"
+        },
+        {
+          "nom": "temperature_c",
+          "type": "decimal",
+          "description": "Temp?rature mesur?e en degr?s Celsius"
+        },
+        {
+          "nom": "vehicule_pseudo",
+          "type": "string",
+          "description": "Identifiant v?hicule pseudonymis? par HMAC-SHA256"
+        },
+        {
+          "nom": "lat",
+          "type": "decimal",
+          "description": "Latitude GPS conserv?e"
+        },
+        {
+          "nom": "lon",
+          "type": "decimal",
+          "description": "Longitude GPS conserv?e"
+        }
+      ],
+      "frequence_source": "Flux SSE, intervalle de g?n?ration observ? d'environ 2 secondes dans le prototype.",
+      "classification": "confidentiel - donn?es de localisation potentiellement personnelles",
+      "donnees_personnelles": "Potentiellement oui si les positions et horodatages permettent d'identifier ou de suivre un conducteur.",
+      "proprietaire_metier": "Responsable transport et flotte",
+      "responsable_technique": "?quipe Data",
+      "acces": [
+        "Transport habilit?",
+        "Data Engineer habilit?"
+      ],
+      "acces_restreint": true,
+      "pseudonymisation": {
+        "zone_application": "curated/streaming",
+        "champ_source": "vehicule_id",
+        "champ_cible": "vehicule_pseudo",
+        "algorithme": "HMAC-SHA256",
+        "cle_stockee_dans": "bloc4/.env",
+        "correspondance_identifiants_stockee": false,
+        "limite": "La pseudonymisation ne constitue pas une anonymisation."
+      },
+      "mesures_rgpd": [
+        "D?finir la finalit? et la base l?gale du traitement.",
+        "Limiter les acc?s aux personnes habilit?es.",
+        "Pseudonymiser les identifiants v?hicule avant les usages analytiques lorsque possible.",
+        "?valuer la n?cessit? de r?duire la pr?cision des coordonn?es GPS.",
+        "D?finir et justifier la dur?e de conservation des positions et horodatages.",
+        "?valuer la n?cessit? d'une analyse d'impact relative ? la protection des donn?es."
+      ],
+      "conservation": "Dur?e ? d?finir et ? valider selon la finalit? du traitement.",
+      "qualite": {
+        "cle_fonctionnelle": [
+          "timestamp",
+          "vehicule_id"
+        ],
+        "controles": [
+          "?v?nement JSON valide",
+          "Champs obligatoires pr?sents",
+          "Timestamp normalis? en UTC",
+          "Latitude comprise entre -90 et 90",
+          "Longitude comprise entre -180 et 180",
+          "Temp?rature num?rique finie",
+          "Identifiant v?hicule remplac? par vehicule_pseudo dans Curated"
+        ]
+      },
+      "limites": [
+        "La fr?quence observ?e dans le prototype ne constitue pas un SLA.",
+        "Les coordonn?es GPS et horodatages restent potentiellement identifiants apr?s pseudonymisation.",
+        "Les dur?es de conservation et habilitations doivent ?tre valid?es."
+      ]
+    }
+  ],
+  "gouvernance": {
+    "principe_minimisation": "Ne collecter et conserver que les données nécessaires aux finalités documentées.",
+    "principe_integrite": "Conserver les fichiers Raw comme traces des données sources.",
+    "principe_tracabilite": "Documenter les exécutions d'ingestion et de validation dans les manifestes et rapports.",
+    "cycle_de_vie": [
+      "Raw",
+      "Staging",
+      "Curated",
+      "Archivage ou suppression selon politique validée"
+    ],
+    "durees_conservation": "Les durées doivent être définies et validées par les responsables métier et le référent protection des données.",
+    "droits_acces": "Appliquer le moindre privilège et restreindre les données de géolocalisation."
+  }
+}

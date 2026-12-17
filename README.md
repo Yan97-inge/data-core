@@ -8,23 +8,25 @@ Ce dépôt contient les travaux réalisés autour de la préparation de l'enviro
 
 ## 1. État actuel du projet
 
-Les travaux actuellement réalisés et validés portent sur :
+Le projet DATA CORE vise à concevoir et mettre en œuvre une infrastructure de données pour Omega Logistics.
 
-* l'initialisation du projet Git ;
-* la configuration de l'environnement Python ;
-* la mise en place de PostgreSQL avec Docker Compose ;
-* l'import des données CSV fournies ;
-* les premiers contrôles qualité SQL ;
-* le profilage des fichiers de commandes clients ;
-* la normalisation de trois sources clients ;
-* la consolidation des commandes clients dans un format commun ;
-* l'intégration de la table consolidée dans PostgreSQL ;
-* les contrôles de cohérence sur les produits, les entrepôts, les dates, les quantités et les clients ;
-* la validation finale de la consolidation avec un statut de contrôle `OK`.
+Les travaux réalisés couvrent les périmètres suivants :
 
-Les répertoires `bloc2/`, `bloc3/` et `bloc4/` sont présents dans l'arborescence du projet mais ne sont pas encore documentés comme réalisés dans cette version.
+- initialisation du dépôt Git et configuration de l'environnement Python ;
+- déploiement de PostgreSQL avec Docker Compose ;
+- import et contrôle des données opérationnelles ;
+- profilage, normalisation et consolidation des fichiers clients ;
+- conception et mise en œuvre d'une API REST avec FastAPI ;
+- authentification de l'API par clé et contrôle des paramètres de requête ;
+- conception et alimentation d'un Data Warehouse PostgreSQL ;
+- création de tables de faits, dimensions et vues KPI ;
+- mise en place d'un prototype de Data Lake avec zones Raw, Staging et Curated ;
+- ingestion batch de quatre sources IoT et collecte d'un flux SSE ;
+- contrôles qualité, traçabilité et pseudonymisation des identifiants de véhicules ;
+- documentation technique et catalogue de données ;
+- tests automatisés de l'API.
 
----
+Les blocs 2, 3 et 4 disposent de réalisations techniques exécutées et documentées. Certaines fonctionnalités restent à compléter avant de pouvoir considérer l'ensemble comme industrialisé.
 
 ## 2. Prérequis
 
@@ -580,20 +582,27 @@ Les transformations sont réalisées par les scripts du projet afin de conserver
 
 ---
 
-## 23. Éléments non encore réalisés
+## 23. Éléments restant à réaliser ou à approfondir
 
-Les répertoires suivants existent dans l'arborescence mais ne sont pas considérés comme réalisés dans l'état actuel du projet :
+Les éléments suivants restent à compléter ou à démontrer :
 
-```text
-bloc2/
-bloc3/
-bloc4/
-tests/
-```
+- approfondissement des autorisations par rôle dans l'API ;
+- garantie des droits en lecture seule au niveau PostgreSQL ;
+- historisation effective des changements selon SCD Type 2 ;
+- détection et traitement des modifications des données sources ;
+- déploiement d'un outil de visualisation BI ;
+- industrialisation et orchestration des traitements ETL ;
+- mise en place d'un stockage objet pour le Data Lake ;
+- collecte streaming permanente avec reprise sur incident ;
+- application effective des habilitations du catalogue ;
+- définition et application des durées de conservation ;
+- renforcement de la supervision, des alertes et de la gestion des erreurs ;
+- développement des tests automatisés pour les blocs 3 et 4 ;
+- finalisation des preuves de sauvegarde, de restauration et des engagements de service.
+- complétion des éléments de cadrage, planification, pilotage et communication du projet ;
+- vérification des exigences transverses de sécurité, RGPD, accessibilité et éco-conception.
 
-Ce README ne présente donc pas ces parties comme terminées.
-
----
+Ces éléments ne doivent pas être considérés comme réalisés tant que leur mise en œuvre et leurs preuves n'ont pas été vérifiées.
 
 ## 24. Reproductibilité
 
@@ -704,3 +713,84 @@ Statut : OK
 ```
 
 La suite du projet pourra s'appuyer sur cette base consolidée et contrôlée.
+
+## 27. Synthèse des blocs techniques
+
+### Bloc 1 — Socle de données et consolidation
+
+- Import des données sources dans PostgreSQL.
+- Profilage des fichiers clients.
+- Normalisation et consolidation de trois sources clients.
+- Contrôles de cohérence et de qualité.
+- Documentation du modèle de données et des traitements.
+
+La table consolidée contient 4 178 lignes. Les contrôles documentés indiquent notamment zéro doublon exact et zéro produit ou entrepôt inconnu. Cinquante-six quantités restent manquantes et ne sont pas remplacées arbitrairement.
+
+### Bloc 2 — API et exposition des données
+
+Une API REST construite avec FastAPI expose les données consolidées.
+
+Fonctionnalités réalisées :
+- endpoint de santé `/health` ;
+- endpoint `/api/v1/lignes-commandes` ;
+- authentification par clé API dans l'en-tête `X-API-Key` ;
+- prise en charge de clés BI et Data Science ;
+- pagination et filtres ;
+- validation des paramètres ;
+- accès PostgreSQL en lecture seule au niveau de la session.
+
+Limites :
+- les autorisations spécifiques par rôle restent à approfondir ;
+- le caractère réellement en lecture seule doit également être garanti au niveau des droits PostgreSQL.
+
+### Bloc 3 — Data Warehouse décisionnel
+
+Le schéma PostgreSQL `omega_bi` contient :
+- 7 dimensions ;
+- 3 tables de faits ;
+- 4 vues KPI.
+
+Volumes chargés et contrôlés :
+- 25 000 expéditions historiques ;
+- 4 186 lignes de commande ;
+- 90 observations de stock.
+
+Limites :
+- SCD Type 2 préparé, mais sans historisation effective des changements ;
+- détection des modifications des données sources à compléter ;
+- outil de visualisation BI non déployé ;
+- données de stock limitées aux observations disponibles.
+
+### Bloc 4 — Data Lake et IoT
+
+Un prototype local organise les données en zones Raw, Staging et Curated.
+
+Sources traitées :
+- comptage caméra ;
+- température ;
+- géolocalisation ;
+- scans RFID ;
+- flux de capteurs via API SSE.
+
+Résultats vérifiés :
+- 8 184 enregistrements batch acceptés ;
+- 0 rejet batch sur l'exécution documentée ;
+- 10 événements streaming reçus ;
+- 0 rejet streaming sur l'exécution documentée ;
+- pseudonymisation HMAC-SHA256 des identifiants de véhicules en Curated.
+
+Limites :
+- stockage sur système de fichiers local, sans stockage objet déployé ;
+- collecte streaming limitée à une fenêtre de test ;
+- habilitations du catalogue non appliquées automatiquement ;
+- coordonnées GPS et horodatages toujours potentiellement identifiants.
+
+### Tests automatisés
+
+La suite de tests actuelle porte sur l'API du bloc 2.
+
+Résultat de la dernière exécution :
+- 10 tests réussis ;
+- 0 échec.
+
+La couverture automatisée des blocs 3 et 4 reste à développer.

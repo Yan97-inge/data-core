@@ -1,252 +1,578 @@
-# C5 — Planification du programme DATA CORE
+# C5 --- Planification et pilotage du programme DATA CORE
 
-**Projet :** Refonte de l’infrastructure de données d’Omega Logistics
+**Projet :** Refonte de l'infrastructure de données d'Omega Logistics\
+**Version :** 2.0 --- Bilan de la trajectoire réalisée et planification
+des travaux restants\
+**Périmètre :** Blocs 1 à 4\
+**Budget de référence :** 180 000 € --- montant issu du cahier des
+charges\
+**Période documentée :** 24 août au 17 décembre 2026\
+**Horizon prévisionnel complémentaire :** à partir de janvier 2027, sous
+réserve d'arbitrage
 
-**Version :** 1.0 — Proposition prévisionnelle
+> **Statut et méthode.** Ce document distingue les faits étayés par les
+> livrables et l'historique Git, les estimations de pilotage et les
+> propositions pour la suite. Les dates de commits constituent des
+> preuves de versionnement ; elles ne permettent pas, à elles seules, de
+> reconstituer les heures travaillées ni la durée exacte de chaque
+> activité. Le budget de 180 000 € est une enveloppe de référence du
+> cahier des charges, et non un relevé de dépenses, de commandes ou de
+> coûts réellement consommés.
 
-**Périmètre :** Blocs 1 à 4
+## 1. Objet et principes de planification
 
-**Référence budgétaire :** 180 000 € selon le cahier des charges
+La planification du programme DATA CORE vise à organiser les travaux de
+cadrage, d'intégration, de modélisation décisionnelle et de gestion des
+données IoT. Elle fournit une lecture commune des objectifs, des
+dépendances, des responsabilités, des jalons et des moyens.
 
-> **Statut du document :** ce planning constitue une proposition de référence. Les durées, charges, jalons et affectations sont des estimations à valider avec les responsables. Le budget est celui indiqué dans le cahier des charges ; il ne constitue pas un relevé de dépenses réelles.
+La démarche repose sur cinq principes :
 
-## 1. Objectifs de la planification
+1.  **Traçabilité :** relier les étapes aux livrables, résultats de
+    tests, rapports d'exécution et commits disponibles.
+2.  **Distinction entre réalisé et prévisionnel :** ne pas présenter une
+    proposition comme une réalisation effective.
+3.  **Progressivité :** sécuriser les sources, les contrats de données
+    et les règles de qualité avant l'industrialisation.
+4.  **Pilotage par les preuves :** associer à chaque jalon des critères
+    d'acceptation vérifiables.
+5.  **Révision maîtrisée :** recalibrer les dates et charges après
+    validation des ressources, des contraintes et des arbitrages.
 
-La planification vise à organiser la réalisation du programme DATA CORE en quatre phases cohérentes, à maîtriser les dépendances entre les blocs et à rendre visibles les livrables attendus.
+## 2. Périmètre et découpage en quatre blocs
 
-Les objectifs de pilotage sont les suivants :
+  -----------------------------------------------------------------------
+  Bloc                    Finalité                Principaux livrables et
+                                                  résultats disponibles
+  ----------------------- ----------------------- -----------------------
+  Bloc 1 --- Cadrage et   Définir les besoins,    C1 étude de faisabilité
+  pilotage                les données,            ; C2 topographie des
+                          l'architecture et       données ; C3
+                          l'organisation          architecture AS IS/TO
+                                                  BE ; C4 veille ; C5
+                                                  planification ; C6
+                                                  gouvernance ; C7
+                                                  communication et
+                                                  accompagnement
 
-- donner une vision partagée du calendrier et des responsabilités ;
+  Bloc 2 --- Intégration  Centraliser les données API FastAPI,
+  et API                  et fournir un accès     configuration,
+                          applicatif contrôlé     authentification par
+                                                  clé, accès PostgreSQL,
+                                                  pagination et filtres,
+                                                  documentation et tests
+                                                  automatisés
 
-- sécuriser les prérequis techniques avant de lancer les développements dépendants ;
+  Bloc 3 --- Entrepôt     Structurer les données  Schéma `omega_bi`,
+  décisionnel             pour l'analyse          dimensions, faits, vues
+                                                  KPI et scripts SQL
 
-- suivre les coûts par bloc et par phase ;
+  Bloc 4 --- Data Lake et Organiser les flux IoT  Zones Raw, Staging et
+  IoT                     batch et streaming      Curated, catalogue,
+                                                  contrôles qualité,
+                                                  manifestes, empreintes
+                                                  SHA-256 et
+                                                  pseudonymisation
+                                                  HMAC-SHA256
+  -----------------------------------------------------------------------
 
-- contrôler la qualité des livrables à chaque jalon ;
+Le découpage est fonctionnel. Les blocs peuvent se chevaucher : la
+cartographie et la préparation des sources alimentent les développements
+API, BI et Data Lake. La mise en production industrielle reste distincte
+du prototype démontré.
 
-- anticiper les risques de retard, d'indisponibilité des ressources et de difficulté d'intégration ;
+## 3. Chronologie historique du projet --- août à décembre 2026
 
-- faciliter les arbitrages du comité de suivi.
+### 3.1 Repères vérifiables
 
-## 2. Découpage en quatre phases
+Le dépôt Git fournit des jalons datés qui permettent de retracer la
+progression documentaire et technique.
 
-| Phase | Période prévisionnelle | Objectif | Livrables principaux |
-|---|---|---|---|
-| Bloc 1 — Cadrage et pilotage | M1 | Définir les besoins, les données, l'architecture et l'organisation du programme | Étude de faisabilité, topographie des données, architecture cible, veille, planification, gouvernance et communication |
-| Bloc 2 — Intégration et API | M2 à M3 | Centraliser les données et exposer des accès contrôlés | API, mécanismes d'intégration, contrôles d'accès, tests et documentation |
-| Bloc 3 — Entrepôt décisionnel | M3 à M4 | Structurer les données pour l'analyse et le pilotage | Modèle décisionnel, dimensions, faits, indicateurs et vues SQL |
-| Bloc 4 — Data Lake et IoT | M4 à M6 | Organiser les données IoT et les flux batch et streaming | Zones Raw, Staging et Curated, catalogue, contrôles qualité, traçabilité et pseudonymisation |
-
-Les chevauchements entre les phases sont volontaires. Ils permettent de préparer les travaux suivants sans attendre la clôture complète du bloc précédent. Ils supposent toutefois que les interfaces, les formats et les règles de gestion soient suffisamment stabilisés.
-
-## 3. Calendrier prévisionnel et jalons
-
-Le programme est organisé sur six mois. M1 correspond au mois de lancement effectif, dont la date reste à fixer.
-
-| Jalon | Échéance cible | Critère de validation |
+| Date | Preuve Git ou résultat vérifié | Lecture dans la trajectoire |
 |---|---|---|
-| J1 — Cadrage validé | Fin M1 | Besoins, périmètre, cartographie, architecture et gouvernance examinés |
-| J2 — Intégration/API validée | Fin M3 | API testée, accès contrôlés, données intégrées et documentation disponible |
-| J3 — Entrepôt BI validé | Fin M4 | Modèle décisionnel chargé, contrôles effectués et indicateurs vérifiés |
-| J4 — Data Lake validé | Fin M6 | Chaînes Raw, Staging et Curated vérifiées, catalogue et traçabilité disponibles |
-| J5 — Clôture et transfert | Fin M6 | Bilan, documentation, réserves, transfert aux équipes et plan d'amélioration |
+| 24/08/2026 | `c763e69` — initialisation du dépôt | Démarrage versionné du dépôt DATA CORE. |
+| 28/08/2026 | `fffe91c` — profilage et consolidation des clients ; `4b41f8d` — assainissement de l'exemple d'environnement | Premiers travaux de données et sécurisation de la configuration d'exemple. |
+| 21/09/2026 | `840c108` — mise à jour du README | Structuration de la documentation projet. |
+| 24/09/2026 | `1e5fce9` — collecte TransFlow, RFID, portail et historique | Élargissement des sources et collecte. |
+| 22/10/2026 | `8adc0c2`, `2c275cd`, `94ee698`, `46e65fb` — requêtes SQL FluxPro, modèle de données, modèle MERISE et registre RGPD préparatoire | Formalisation du modèle, des extractions et des premiers éléments de gouvernance. |
+| 17/12/2026 | `f7a6fe9` — implémentation des blocs 2, 3 et 4 ; commits `bc69537` à `8930433` pour C1 à C7 | Consolidation des composants techniques et finalisation des livrables de cadrage. |
+**Précaution d'interprétation :** la chronologie ci-dessus est fondée
+sur les dates de versionnement. Elle établit que des éléments étaient
+présents dans le dépôt à ces dates ; elle ne permet pas d'affirmer que
+chaque activité a commencé ou s'est achevée exactement le jour du
+commit.
 
-La validation d'un jalon ne repose pas uniquement sur la livraison d'un fichier ou d'un script. Elle doit également s'appuyer sur des critères vérifiables : tests, contrôles de données, documentation et acceptation par les parties prenantes concernées.
+### 3.2 Gantt rétrospectif --- lecture par périodes documentées
 
-## 4. Diagramme de Gantt prévisionnel
+Le diagramme suivant est une **reconstitution synthétique par mois**, et
+non un relevé quotidien du temps passé. Les barres indiquent les
+périodes pendant lesquelles des preuves de travaux correspondants
+apparaissent dans l'historique disponible.
 
-Le diagramme ci-dessous présente les périodes de travail estimées. Il ne représente pas un historique d'exécution.
-
-```mermaid
+``` mermaid
 gantt
-    title DATA CORE — Planning prévisionnel sur six mois
+    title DATA CORE — trajectoire documentée (août à décembre 2026)
     dateFormat YYYY-MM-DD
-    axisFormat %d/%m
+    axisFormat %b %Y
 
-    section Bloc 1 — Cadrage
-    Besoins et faisabilité        :a1, 2027-01-04, 8d
-    Cartographie et architecture  :a2, after a1, 10d
-    Planification et gouvernance  :a3, 2027-01-04, 30d
+    section Socle et données
+    Initialisation du dépôt — preuve 24/08 :milestone, m1, 2026-08-24, 0d
+    Profilage et consolidation clients — preuve 28/08 :a1, 2026-08-24, 2026-08-31
+    Documentation et structuration :a2, 2026-09-01, 2026-09-30
+    Collectes TransFlow, RFID, portail, historique — preuve 24/09 :milestone, m2, 2026-09-24, 0d
 
-    section Bloc 2 — API et intégration
-    Préparation des sources       :b1, 2027-02-01, 10d
-    Développement API             :b2, after b1, 20d
-    Tests et validation           :b3, after b2, 10d
+    section Modélisation et cadrage
+    Modèle de données, MERISE, SQL, RGPD — preuves 22/10 :b1, 2026-10-01, 2026-10-31
+    Formalisation architecture et livrables C1-C7 :b2, 2026-10-01, 2026-12-17
 
-    section Bloc 3 — Entrepôt BI
-    Modélisation décisionnelle    :c1, 2027-03-01, 15d
-    Chargement et transformations :c2, after c1, 15d
-    Vues et contrôles KPI         :c3, after c2, 10d
-
-    section Bloc 4 — Data Lake
-    Ingestion Raw et Staging      :d1, 2027-04-01, 15d
-    Curated et catalogue          :d2, after d1, 15d
-    Streaming et validation       :d3, after d2, 15d
-    Recette et transfert          :d4, after d3, 10d
+    section Réalisation technique et validation
+    API, entrepôt BI et Data Lake — consolidation :c1, 2026-11-01, 2026-12-17
+    Tests API — 10 tests réussis :milestone, m3, 2026-12-17, 0d
+    Ingestion batch — 8 184 enregistrements acceptés :milestone, m4, 2026-12-17, 0d
+    Ingestion streaming — 10 événements acceptés après correction :milestone, m5, 2026-12-17, 0d
+    Push GitHub main synchronisé :milestone, m6, 2026-12-17, 0d
 ```
 
-**Note de lecture :** les dates du diagramme sont des dates illustratives pour rendre le Gantt exploitable. Elles devront être recalées sur la date réelle de lancement, les jours ouvrés, les congés et la disponibilité des intervenants. Les durées sont des estimations de planification et non des engagements contractuels.
+**Comment lire ce Gantt :** les jalons datés sont associés à des preuves
+identifiables. Les barres mensuelles donnent une vue de synthèse de la
+période documentée et ne doivent pas être interprétées comme une feuille
+de temps. La réalisation technique des blocs 2 à 4 et la production des
+livrables C1 à C7 ont été consolidées et versionnées le 17 décembre
+2026.
+
+### 3.3 Jalons historiques et critères de preuve
+
+| Jalon | Date de preuve | Élément de preuve | Statut documentaire |
+|---|---|---|---|
+| J0 — Dépôt initialisé | 24/08/2026 | Commit `c763e69` | Atteint |
+| J1 — Profilage et consolidation amorcés | 28/08/2026 | Commit `fffe91c` | Atteint |
+| J2 — Collectes complémentaires versionnées | 24/09/2026 | Commit `1e5fce9` | Atteint |
+| J3 — Modélisation et éléments de gouvernance documentés | 22/10/2026 | Commits SQL, modèle de données, MERISE et registre préparatoire | Atteint au regard des preuves versionnées |
+| J4 — Blocs techniques consolidés | 17/12/2026 | Commit `f7a6fe9`, tests et vérifications techniques | Atteint au périmètre du prototype |
+| J5 — Livrables C1 à C7 versionnés | 17/12/2026 | Commits `bc69537` à `8930433` | Atteint |
+| J6 — Publication distante | 17/12/2026 | Push `main` vers `origin/main`, état `main...origin/main` | Atteint |
+Le statut « atteint » signifie que les preuves indiquées existent. Il ne
+vaut pas recette métier formelle, homologation de sécurité ou
+autorisation de mise en production.
+
+## 4. Travaux restant à planifier --- horizon à partir de janvier 2027
+
+À la date de consolidation, les prototypes et livrables décrits sont
+disponibles. La suite doit prioritairement traiter les limites et
+prérequis identifiés avant toute industrialisation.
+
+| Axe restant | Travaux proposés | Condition préalable / résultat attendu |
+|---|---|---|
+| Gouvernance et conformité | Faire valider les responsables de traitement, finalités, bases légales, durées de conservation, habilitations et mesures RGPD. | Validation par les responsables compétents ; registre et décisions formalisés. |
+| Sécurité API et données | Remplacer les secrets pédagogiques, définir les rôles effectifs, appliquer les droits côté base, gérer la rotation et le stockage des secrets. | Modèle de menace et matrice d'habilitation validés. |
+| Industrialisation Data Lake | Évaluer un stockage objet, la supervision, les reprises, la rétention et les contrôles d'accès. | Architecture cible, coûts et exploitation approuvés. |
+| Qualité et observabilité | Définir les seuils, alertes, journaux, métriques, gestion des rejets et procédures d'incident. | SLO/SLA et règles métier validés. |
+| BI et historisation | Confirmer les règles métier, compléter l'historisation SCD Type 2 et valider les indicateurs. | Règles de gestion et données sources disponibles. |
+| Recette et transfert | Étendre les tests aux blocs 3 et 4, réaliser la recette métier, préparer la documentation d'exploitation et le transfert. | Critères d'acceptation et responsables nommés. |
+### 4.1 Gantt prévisionnel indicatif des travaux futurs
+
+Les dates ci-dessous sont une **proposition de séquencement à
+arbitrer**, pas un engagement ni un constat de travaux réalisés. Elles
+supposent une décision de poursuite et la disponibilité des équipes.
+
+``` mermaid
+gantt
+    title DATA CORE — proposition de travaux restants (à valider)
+    dateFormat YYYY-MM-DD
+    axisFormat %b %Y
+
+    section Gouvernance et sécurité
+    Valider conformité, rôles et conservation :p1, 2027-01-04, 20d
+    Renforcer secrets et habilitations :p2, after p1, 20d
+
+    section Industrialisation des plateformes
+    Cible de stockage et exploitation Data Lake :p3, 2027-01-18, 25d
+    Supervision, reprise et alerting :p4, after p3, 20d
+
+    section BI et qualité
+    Valider règles KPI et historisation :p5, 2027-01-18, 25d
+    Étendre tests et contrôles qualité :p6, after p5, 20d
+
+    section Recette et transfert
+    Recette métier et sécurité :p7, 2027-03-01, 15d
+    Documentation et transfert :p8, after p7, 10d
+```
+
+**Hypothèses :** calendrier de travail indicatif à compter du 4 janvier
+2027, à recalibrer selon les jours ouvrés, congés, contrats,
+disponibilités et décisions de gouvernance. Les tâches peuvent se
+chevaucher lorsque les dépendances le permettent.
 
 ## 5. Roadmap et dépendances
 
-| Ordre | Activité | Dépendance principale | Résultat attendu |
-|---|---|---|---|
-| 1 | Cadrer les besoins et les usages | Disponibilité des parties prenantes | Périmètre fonctionnel partagé |
-| 2 | Cartographier les sources et les flux | Accès aux sources et documentation | Inventaire et règles de circulation des données |
-| 3 | Définir l'architecture cible | Cartographie et exigences de sécurité | Architecture validée |
-| 4 | Développer l'intégration et l'API | Sources accessibles et contrats de données définis | Accès contrôlés aux données |
-| 5 | Construire l'entrepôt BI | Données intégrées et règles métier clarifiées | Modèle décisionnel exploitable |
-| 6 | Déployer les chaînes Data Lake | Sources IoT et règles de qualité définies | Données Raw, Staging et Curated traçables |
-| 7 | Tester, documenter et transférer | Composants intégrés | Solution vérifiée et documentée |
+  ------------------------------------------------------------------------
+                  Ordre Activité         Dépendance       Livrable /
+                                                          critère de
+                                                          sortie
+  --------------------- ---------------- ---------------- ----------------
+                      1 Valider les      Disponibilité    Règles et
+                        besoins et       des métiers      priorités
+                        règles métier                     approuvées
 
-Les dépendances critiques sont la disponibilité des données sources, la stabilité des identifiants et des formats, la validation des règles métier, la gestion des accès et la disponibilité des interlocuteurs métiers.
+                      2 Cartographier    Accès et         Cartographie et
+                        les sources et   propriétaires de contrats de
+                        flux             sources          données
 
-## 6. Équipe projet et responsabilités
+                      3 Valider          Cartographie,    Architecture
+                        l'architecture   risques et       cible arbitrée
+                        et les exigences exigences
+                        de sécurité
 
-Les rôles ci-dessous reprennent les acteurs identifiés dans le cadrage. Leur disponibilité et leur affectation effective devront être confirmées.
+                      4 Renforcer l'API  Modèle de rôles, Tests d'accès
+                        et les           secrets et       positifs et
+                        habilitations    droits DB        négatifs
 
-| Acteur ou fonction | Responsabilité proposée | Contribution attendue |
-|---|---|---|
-| Éléonore RAKOTO — Direction des Opérations | Sponsor | Arbitrages stratégiques, validation des objectifs et des jalons majeurs |
-| Karim BELAÏD — Responsable du Pôle Data | Responsable opérationnel métier et données | Priorisation, validation des besoins, coordination du Pôle Data |
-| Chef de projet DATA CORE | Pilotage du programme | Planning, risques, budget, décisions, coordination et reporting |
-| Équipe Data / ingénierie | Réalisation technique | Intégration, API, qualité, entrepôt BI et Data Lake |
-| Sophie MARTIN, Yanis DUPONT, Léa FONTAINE et Thomas NGUYEN | Contributions selon leurs fonctions à confirmer | Expertise, réalisation, tests ou validation selon affectation |
-| Responsables des sites de Lyon, Lille et Marseille | Référents opérationnels | Validation des usages, des données et des processus logistiques |
-| Représentants clients | Parties prenantes consultées | Retour sur les besoins et les usages des données |
-| SupervIT | Prestataire / intervenant à encadrer | Contributions prévues au périmètre contractuel, suivi des livrables et des engagements |
+                      5 Consolider       Règles KPI et    Indicateurs
+                        l'entrepôt       qualité des      validés,
+                        décisionnel      données          historisation
+                                                          spécifiée
 
-Les responsabilités nominatives doivent être confirmées avant lancement. La liste ne signifie pas que chaque personne a déjà été affectée ou a participé aux travaux.
+                      6 Industrialiser   Stockage,        Pipelines
+                        les pipelines    rétention,       observables et
+                        Data Lake        supervision      rejouables
 
-### 6.1 Matrice RACI simplifiée
+                      7 Réaliser recette Composants       PV de recette,
+                        et transfert     stabilisés       documentation et
+                                                          transfert
+  ------------------------------------------------------------------------
 
-**R :** réalise — **A :** responsable final — **C :** consulté — **I :** informé.
+Les dépendances critiques sont la disponibilité des sources, la
+stabilité des identifiants, la validation des règles métier, l'arbitrage
+des durées de conservation, la définition des habilitations et la
+disponibilité des interlocuteurs.
 
-| Activité | Sponsor | Responsable Pôle Data | Chef de projet | Équipe technique | Référents sites | SupervIT |
-|---|---|---|---|---|---|---|
-| Valider les objectifs | A | R | C | I | C | I |
-| Prioriser les besoins | I | A | R | C | C | I |
-| Valider l'architecture | I | A | R | R | C | C |
-| Réaliser les composants | I | C | A | R | I | R selon contrat |
-| Valider les usages métier | I | A | R | C | R | I |
-| Suivre le budget et les risques | I | C | A/R | I | I | C |
-| Accepter les livrables majeurs | A | R | R | C | C | C |
+## 6. Équipe projet et responsabilités proposées
 
-Cette matrice est une proposition de gouvernance. Elle devra être ajustée selon les délégations réelles et le contrat de SupervIT.
+Les rôles ci-dessous reprennent les acteurs identifiés dans le cadrage.
+Les affectations et disponibilités réelles restent à confirmer.
 
-## 7. Budget prévisionnel
+  -----------------------------------------------------------------------
+  Acteur / fonction       Rôle proposé            Contribution attendue
+  ----------------------- ----------------------- -----------------------
+  Éléonore RAKOTO ---     Sponsor                 Arbitrages stratégiques
+  Direction des                                   et validation des
+  Opérations                                      objectifs
 
-Le budget de référence fourni par le cahier des charges est de 180 000 €.
+  Karim BELAÏD ---        Responsable             Priorisation, règles
+  Responsable du Pôle     opérationnel métier et  métier et coordination
+  Data                    données
 
-| Bloc | Budget de référence | Part du budget |
-|---|---:|---:|
-| Bloc 1 — Cadrage et pilotage | 25 000 € | 13,89 % |
-| Bloc 2 — API et intégration | 45 000 € | 25,00 % |
-| Bloc 3 — Entrepôt BI | 55 000 € | 30,56 % |
-| Bloc 4 — Data Lake et IoT | 55 000 € | 30,55 % |
-| **Total** | **180 000 €** | **100 %** |
+  Chef de projet DATA     Pilotage du programme   Planning, risques,
+  CORE                                            budget, décisions et
+                                                  reporting
 
-*Les pourcentages sont arrondis à deux décimales. Un ajustement de 0,01 point sur le bloc 4 permet de conserver un total affiché de 100,00 %. *
+  Équipe Data /           Réalisation technique   Intégration, API,
+  ingénierie                                      qualité, BI et Data
+                                                  Lake
 
-Ces montants sont repris du cahier des charges. Aucun montant de dépense réelle, de commande ou de facture n'est disponible dans les éléments examinés. Il ne faut donc pas présenter ces chiffres comme des coûts consommés.
+  Sophie MARTIN, Yanis    Contributions selon     Expertise, réalisation,
+  DUPONT, Léa FONTAINE et fonctions à confirmer   tests ou validation
+  Thomas NGUYEN                                   selon affectation
 
-### 7.1 Méthode de suivi budgétaire proposée
+  Responsables des sites  Référents opérationnels Validation des usages
+  de Lyon, Lille et                               et processus
+  Marseille                                       logistiques
 
-Pour chaque bloc, le chef de projet tient un tableau de suivi comportant :
+  Représentants clients   Parties prenantes       Retour sur besoins et
+                          consultées              usages des données
 
-- budget de référence ;
+  SupervIT                Prestataire /           Contributions selon
+                          intervenant             contrat, livrables et
+                                                  transfert
+  -----------------------------------------------------------------------
 
-- budget engagé, sur la base des commandes validées ;
+Cette liste est une proposition de répartition. Elle ne prouve pas que
+chaque personne a été affectée ou a participé aux travaux.
 
-- dépenses constatées, sur justificatifs ;
+## 7. Matrice RACI simplifiée
 
-- reste à engager ;
+**R --- Responsible :** réalise l'activité.\
+**A --- Accountable :** porte la responsabilité finale et valide.\
+**C --- Consulted :** est consulté.\
+**I --- Informed :** est informé.
 
-- prévision à terminaison ;
+  ---------------------------------------------------------------------------------------
+  Activité         Sponsor    Responsable   Chef de    Équipe      Référents   SupervIT
+                              Pôle Data     projet     technique   sites
+  ---------------- ---------- ------------- ---------- ----------- ----------- ----------
+  Valider les      A          R             C          I           C           I
+  objectifs
 
-- écart en euros et en pourcentage ;
+  Prioriser les    I          A             R          C           C           I
+  besoins
 
-- explication des écarts et décision associée.
+  Valider          I          A             R          R           C           C
+  l'architecture
 
-Les écarts significatifs sont analysés lors du comité de suivi. Toute modification du budget de référence doit être documentée et validée par l'autorité compétente.
+  Réaliser les     I          C             A          R           I           R selon
+  composants                                                                   contrat
 
-## 8. Organisation agile et Scrum board
+  Valider les      I          A             R          C           R           I
+  usages métier
 
-Une organisation agile est proposée pour les travaux de réalisation, avec des sprints de deux semaines. Les jalons de validation restent pilotés à l'échelle du programme.
+  Suivre budget et I          C             A/R        I           I           C
+  risques
 
-### 8.1 Rituels proposés
+  Accepter les     A          R             R          C           C           C
+  livrables
+  majeurs
+  ---------------------------------------------------------------------------------------
 
-| Rituel | Fréquence | Objectif | Participants |
-|---|---|---|---|
-| Sprint planning | Début de sprint | Définir l'objectif et les tâches du sprint | Équipe projet et responsable produit |
-| Point d'avancement | Quotidien ou trois fois par semaine | Identifier les blocages et coordonner le travail | Équipe de réalisation |
-| Sprint review | Fin de sprint | Présenter les éléments terminés et recueillir les retours | Équipe et parties prenantes concernées |
-| Rétrospective | Fin de sprint | Améliorer l'organisation et les pratiques | Équipe projet |
-| Comité de suivi | Mensuel | Arbitrer les risques, le budget et les jalons | Sponsor, Pôle Data, chef de projet et intervenants concernés |
+Cette matrice est à adapter aux délégations réelles, à l'organisation et
+au contrat du prestataire.
 
-### 8.2 Scrum board initial proposé
+## 8. Budget de référence et méthode de suivi
 
-Ce tableau constitue un backlog de démarrage. Les colonnes ne décrivent pas l'état réel d'exécution des travaux.
+Le cahier des charges fournit une enveloppe de référence de **180 000
+€**. La ventilation ci-dessous reprend cette référence.
 
-| À faire | En cours | À valider | Terminé |
-|---|---|---|---|
-| Confirmer les responsables et disponibilités | Aucun élément affecté à ce stade | Aucun élément à valider à ce stade | Aucun élément déclaré terminé dans ce backlog |
-| Valider les règles métier prioritaires |  |  |  |
-| Définir les contrats de données |  |  |  |
-| Formaliser les critères de recette |  |  |  |
-| Planifier les tests d'intégration |  |  |  |
-| Préparer le transfert et la documentation |  |  |  |
+  Bloc                               Budget de référence           Part
+  -------------------------------- --------------------- --------------
+  Bloc 1 --- Cadrage et pilotage                25 000 €        13,89 %
+  Bloc 2 --- API et intégration                 45 000 €        25,00 %
+  Bloc 3 --- Entrepôt BI                        55 000 €        30,56 %
+  Bloc 4 --- Data Lake et IoT                   55 000 €        30,56 %
+  **Total**                                **180 000 €**   **100,00 %**
 
-Les tâches sont déplacées uniquement après constat de leur état réel. Une tâche n'est considérée comme terminée que si ses critères d'acceptation sont satisfaits.
+Les pourcentages sont arrondis individuellement à deux décimales. Leur somme affichée peut donc atteindre 100,01 %.
 
-## 9. Suivi de l'avancement et critères de pilotage
+**Aucune dépense réelle n'est établie par les éléments disponibles.** Il
+ne faut donc pas présenter cette ventilation comme des montants
+consommés, engagés ou facturés.
 
-Les indicateurs suivants sont proposés pour le suivi du programme :
+### 8.1 Méthode de contrôle budgétaire proposée
 
-| Indicateur | Méthode de suivi | Fréquence |
-|---|---|---|
-| Avancement des livrables | Livrables acceptés / livrables prévus | Mensuelle |
-| Respect des jalons | Jalons atteints à la date prévue | Mensuelle |
-| Consommation budgétaire | Dépenses constatées / budget de référence | Mensuelle |
-| Prévision budgétaire | Prévision à terminaison comparée au budget | Mensuelle |
-| Qualité des données | Taux de rejets, anomalies et contrôles réussis | À chaque exécution, synthèse mensuelle |
-| Qualité logicielle | Résultats des tests automatisés et de recette | À chaque livraison |
-| Risques ouverts | Nombre, criticité, responsable et échéance | Mensuelle |
+Pour chaque bloc, le suivi périodique doit présenter :
 
-Les indicateurs doivent être alimentés par des éléments vérifiables : comptes rendus, résultats de tests, rapports d'exécution, justificatifs financiers et validations de livrables.
+-   budget de référence approuvé ;
+-   commandes et engagements validés ;
+-   dépenses constatées sur justificatifs ;
+-   reste à engager ;
+-   estimation du coût à terminaison ;
+-   écart en euros et en pourcentage ;
+-   explication de l'écart, responsable et décision.
 
-## 10. Principaux risques de planning
+Formules de suivi :
 
-| Risque | Effet possible | Mesure de maîtrise proposée |
-|---|---|---|
-| Retard d'accès aux sources | Décalage de l'intégration | Identifier les propriétaires et prérequis dès M1 |
-| Formats ou règles métier instables | Reprises de développement | Valider les contrats de données et les règles avant intégration |
-| Indisponibilité des experts | Retard de validation | Prévoir des suppléants et des créneaux de validation |
-| Défauts de qualité des données | Indicateurs erronés et rejets | Mettre en place des contrôles et un processus de correction |
-| Difficultés de sécurité et de conformité | Blocage de mise en service | Faire valider les habilitations, la conservation et les mesures de protection |
-| Dépendance au prestataire | Retard ou perte de maîtrise | Formaliser les livrables, critères d'acceptation et transfert de compétences |
-| Dépassement budgétaire | Arbitrages nécessaires | Suivi mensuel des engagements et prévisions à terminaison |
+\[ `\text{Écart budgétaire}`{=tex} =
+`\text{Coût prévisionnel à terminaison}`{=tex} -
+`\text{Budget de référence}`{=tex} \]
 
-## 11. Conditions de réussite et validation
+\[ `\text{Taux de consommation}`{=tex} =
+`\frac{\text{Dépenses constatées}}{\text{Budget de référence}}`{=tex}
+`\times 100`{=tex} \]
 
-Le planning sera considéré comme suffisamment cadré lorsque :
+Ces indicateurs ne peuvent être calculés qu'une fois les données
+financières réelles disponibles.
 
-1. les responsables et leurs disponibilités auront été confirmés ;
+## 9. Organisation agile et Scrum
 
-2. les dates de lancement et de fin auront été fixées ;
+Une organisation en sprints de deux semaines est proposée pour les
+travaux de réalisation. Les jalons du programme restent suivis à une
+échelle plus globale.
 
-3. les dépendances et prérequis techniques auront été validés ;
+### 9.1 Rituels proposés
 
-4. les critères d'acceptation de chaque jalon auront été approuvés ;
+  -----------------------------------------------------------------------
+  Rituel            Fréquence         Objectif          Participants
+  ----------------- ----------------- ----------------- -----------------
+  Sprint planning   Début de sprint   Définir           Équipe et
+                                      l'objectif et les responsable
+                                      tâches            produit
 
-5. le budget de référence aura été confirmé par le sponsor ;
+  Point             Quotidien ou      Identifier        Équipe de
+  d'avancement      trois fois par    blocages et       réalisation
+                    semaine           dépendances
 
-6. les modalités de suivi de SupervIT auront été formalisées ;
+  Sprint review     Fin de sprint     Présenter les     Équipe et parties
+                                      résultats et      prenantes
+                                      recueillir les
+                                      retours
 
-7. les risques majeurs auront un responsable et une action de maîtrise.
+  Rétrospective     Fin de sprint     Améliorer les     Équipe projet
+                                      pratiques
 
-## 12. Conclusion
+  Comité de         Mensuel,          Arbitrer risques, Sponsor, Pôle
+  pilotage          proposition       budget et jalons  Data, chef de
+                                                        projet et
+                                                        intervenants
+  -----------------------------------------------------------------------
 
-Cette planification propose un déroulement progressif de DATA CORE sur six mois, structuré en quatre phases et articulé autour de jalons de validation. Elle associe une répartition budgétaire issue du cahier des charges, une organisation d'équipe proposée, une démarche agile et un dispositif de suivi.
+Ces rituels sont une organisation cible proposée ; ils ne sont pas
+présentés comme des réunions déjà tenues.
 
-Le planning constitue une base de discussion et d'arbitrage. Il devra être ajusté après confirmation des ressources, des dates, des contraintes opérationnelles et des engagements contractuels. Cette distinction entre données établies et hypothèses de pilotage garantit une présentation transparente et défendable du programme.
+### 9.2 Backlog initial de travaux restants
+
+  -----------------------------------------------------------------------
+  À faire                             Critère de sortie
+  ----------------------------------- -----------------------------------
+  Confirmer responsables,             Rôles approuvés
+  disponibilités et délégations
+
+  Valider les règles métier et KPI    Définitions et calculs approuvés
+
+  Définir les habilitations           Matrice d'accès et tests documentés
+  effectives
+
+  Définir conservation et purge       Durées approuvées et mécanismes
+                                      spécifiés
+
+  Étendre les tests aux blocs 3 et 4  Résultats automatisés et recette
+                                      disponibles
+
+  Préparer exploitation et transfert  Procédures, supervision et
+                                      responsables identifiés
+  -----------------------------------------------------------------------
+
+Les colonnes « à faire », « en cours », « à valider » et « terminé » ne
+doivent être mises à jour qu'après constat de l'état réel et
+vérification des critères de sortie.
+
+## 10. Indicateurs de pilotage proposés
+
+  -----------------------------------------------------------------------
+  Indicateur              Méthode de calcul /     Fréquence cible
+                          observation
+  ----------------------- ----------------------- -----------------------
+  Avancement des          Livrables acceptés /    Mensuelle
+  livrables               livrables prévus
+
+  Respect des jalons      Jalons atteints à la    Mensuelle
+                          date de référence
+
+  Consommation budgétaire Dépenses constatées /   Mensuelle
+                          budget de référence
+
+  Prévision à terminaison Estimation du coût      Mensuelle
+                          final comparée au
+                          budget
+
+  Qualité des données     Volumes acceptés,       À chaque exécution
+                          rejetés et anomalies
+
+  Qualité logicielle      Résultats de tests      À chaque livraison
+                          automatisés et de
+                          recette
+
+  Risques ouverts         Nombre, criticité,      Mensuelle
+                          responsable et échéance
+
+  Exploitabilité          Incidents, reprises,    Selon supervision à
+                          disponibilité et        définir
+                          alertes
+  -----------------------------------------------------------------------
+
+Les indicateurs doivent être alimentés par des preuves : comptes rendus,
+rapports d'exécution, résultats de tests, validations métier et
+justificatifs financiers.
+
+## 11. Principaux risques de planning et réponses
+
+  -----------------------------------------------------------------------
+  Risque                  Effet possible          Mesure de maîtrise
+                                                  proposée
+  ----------------------- ----------------------- -----------------------
+  Retard d'accès aux      Décalage des            Identifier
+  sources                 intégrations            propriétaires et
+                                                  prérequis
+
+  Règles métier instables Reprises de             Faire valider les
+                          développement et KPI    définitions avant
+                          incohérents             recette
+
+  Indisponibilité des     Retard de validation    Planifier les créneaux
+  experts                                         et prévoir des relais
+
+  Qualité insuffisante    Rejets et analyses      Contrôles, seuils et
+  des données             erronées                processus de correction
+
+  Habilitations et        Blocage de mise en      Validation sécurité,
+  conservation non        service                 juridique et métier
+  arbitrées
+
+  Dépendance au           Retard ou perte de      Critères d'acceptation
+  prestataire             maîtrise                et transfert formalisés
+
+  Écart budgétaire        Arbitrages nécessaires  Suivi mensuel des
+                                                  engagements et
+                                                  prévisions
+
+  Absence de supervision  Détection tardive des   Définir journaux,
+  industrialisée          incidents               métriques, alertes et
+                                                  astreinte
+  -----------------------------------------------------------------------
+
+## 12. Conditions de réussite et validation des jalons futurs
+
+La planification future sera suffisamment stabilisée lorsque :
+
+1.  les responsables et disponibilités seront confirmés ;
+2.  les dates de démarrage et de fin seront approuvées ;
+3.  les dépendances et prérequis techniques seront validés ;
+4.  les critères d'acceptation de chaque jalon seront approuvés ;
+5.  le budget et les modalités de suivi seront confirmés ;
+6.  les engagements de SupervIT seront rapprochés du contrat ;
+7.  les risques majeurs auront un responsable et une action de maîtrise
+    ;
+8.  les validations sécurité, protection des données et exploitation
+    seront obtenues avant mise en service.
+
+## 13. Conclusion
+
+Le projet DATA CORE est documenté dans le dépôt depuis le 24 août 2026.
+Les commits et livrables retracent une progression portant sur le
+profilage et la consolidation des données, la collecte de sources
+complémentaires, la modélisation, puis la consolidation des blocs
+techniques et des livrables C1 à C7 en décembre 2026.
+
+Le présent document distingue cette trajectoire historique, étayée par
+les traces disponibles, d'une proposition de travaux futurs à partir de
+janvier 2027. Le budget de 180 000 € demeure une référence issue du
+cahier des charges ; aucune consommation réelle n'est déduite. Les
+dates, ressources et charges futures nécessitent un arbitrage.
+
+Cette approche permet de présenter une planification transparente,
+vérifiable et révisable, sans confondre réalisation, estimation et cible
+d'industrialisation.
+
+## Annexe A --- Références de traçabilité Git
+
+  ------------------------------------------------------------------------
+  Commit                                        Date Objet
+  --------------------- ---------------------------- ---------------------
+  `c763e69`                               24/08/2026 Initialisation du
+                                                     projet
+
+  `fffe91c`                               28/08/2026 Profilage et
+                                                     consolidation clients
+
+  `840c108`                               21/09/2026 Mise à jour du README
+
+  `1e5fce9`                               24/09/2026 Collecte TransFlow,
+                                                     RFID, portail et
+                                                     historique
+
+  `8adc0c2`                               22/10/2026 Requêtes SQL FluxPro
+
+  `2c275cd`                               22/10/2026 Modèle de données
+                                                     PostgreSQL
+
+  `94ee698`                               22/10/2026 Modèle MERISE
+
+  `46e65fb`                               22/10/2026 Registre RGPD
+                                                     préparatoire
+
+  `f7a6fe9`                               17/12/2026 Implémentation des
+                                                     blocs 2, 3 et 4
+
+  `bc69537` à `8930433`                   17/12/2026 Livrables C1 à C7
+  ------------------------------------------------------------------------
+
+**Note :** les références Git sont des repères de versionnement. Elles
+ne constituent ni des feuilles de temps ni des procès-verbaux de
+validation métier.
